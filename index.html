@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maze Tag MARL — Live ONNX Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0d0e17;
+      color: #ebf0ff;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 16px;
+    }
+    .card {
+      background: #141624;
+      border: 1px solid #26293d;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .title { font-size: 18px; font-weight: 700; }
+    .status { font-size: 12px; color: #93c5fd; }
+    .stats {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .coins { color: #facc15; }
+    .tags { color: #f87171; }
+    .step { color: #a6adc8; }
+    canvas {
+      border-radius: 6px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .controls {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary { background: #2c3047; }
+    button:hover { filter: brightness(1.1); }
+    .speed {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #a6adc8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="title">Maze Tag MARL (3B vs 2R)</div>
+      <div class="status" id="status">Loading models...</div>
+    </div>
+    <div class="stats">
+      <span class="coins">Coins: <strong id="coins">0</strong></span>
+      <span class="tags">Tags: <strong id="tags">0</strong></span>
+      <span class="step">Step: <strong id="step">0/250</strong></span>
+    </div>
+    <canvas id="board"></canvas>
+    <div class="controls">
+      <button id="toggle">Pause</button>
+      <button id="reset" class="secondary">New Maze</button>
+      <label class="speed">
+        <input id="speed" type="range" min="2" max="30" value="12" />
+        <span id="speed-val">12 FPS</span>
+      </label>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

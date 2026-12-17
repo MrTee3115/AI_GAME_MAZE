@@ -1,35 +1,37 @@
-import argparse
+import functools
+import http.server
+import os
+import socketserver
+import webbrowser
 
-from maze_rl.config import TrainConfig
-from maze_rl.trainer import SelfPlayTrainer
+PORT = 8000
+ROOT = os.path.dirname(os.path.abspath(__file__))
 
 
-def parse_args() -> TrainConfig:
-    parser = argparse.ArgumentParser(description="Train multi-agent Maze Tag via MAPPO self-play.")
-    parser.add_argument("--updates", type=int, default=TrainConfig.total_updates)
-    parser.add_argument("--num-envs", type=int, default=TrainConfig.num_envs)
-    parser.add_argument("--grid-size", type=int, default=TrainConfig.grid_size)
-    parser.add_argument("--seed", type=int, default=TrainConfig.seed)
-    parser.add_argument("--save-dir", type=str, default=TrainConfig.save_dir)
-    parser.add_argument("--gif-dir", type=str, default=TrainConfig.gif_dir)
-    parser.add_argument("--no-gif", action="store_true", help="Disable evaluation GIF recording.")
-    args = parser.parse_args()
+class Handler(http.server.SimpleHTTPRequestHandler):
+    extensions_map = {
+        **http.server.SimpleHTTPRequestHandler.extensions_map,
+        ".js": "application/javascript",
+        ".mjs": "application/javascript",
+        ".onnx": "application/octet-stream",
+        ".wasm": "application/wasm",
+    }
 
-    return TrainConfig(
-        total_updates=args.updates,
-        num_envs=args.num_envs,
-        grid_size=args.grid_size,
-        seed=args.seed,
-        save_dir=args.save_dir,
-        gif_dir=args.gif_dir,
-        record_gifs=not args.no_gif,
-    )
+
+class ReusableTCPServer(socketserver.TCPServer):
+    allow_reuse_address = True
 
 
 def main() -> None:
-    cfg = parse_args()
-    trainer = SelfPlayTrainer(cfg)
-    trainer.train()
+    handler = functools.partial(Handler, directory=ROOT)
+    with ReusableTCPServer(("127.0.0.1", PORT), handler) as httpd:
+        url = f"http://127.0.0.1:{PORT}"
+        print(f"Maze Tag Demo running at {url} (Ctrl+C to stop)")
+        webbrowser.open(url)
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            print("\nStopped.")
 
 
 if __name__ == "__main__":

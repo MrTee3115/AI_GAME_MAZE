@@ -1,16 +1,13 @@
-# Maze Tag MARL
+# Maze Tag MARL — Live Demo
 
-Competitive multi-agent reinforcement learning environment trained via parameter-sharing **MAPPO** self-play in PyTorch.
+Browser-based inference demo of autonomous agents trained via multi-agent PPO (MAPPO) self-play in PyTorch and exported to ONNX.
 
-## Environment Overview
-- **Map:** Procedurally generated `15x15` braided maze (DFS + loop carving).
-- **Teams:** `3` Blue agents (coin collectors) vs `2` Red agents (chasers).
-- **Objective:** Blue collects spawning coins (`2` active at once, TTL `30` steps) while evading Red; Red hunts Blue without observing coin positions.
-- **Architecture:** Shared CNN + 2x Residual Block Actor-Critic (~1.29M parameters per team).
+- **Live Demo:** https://mrtee3115.github.io/AI_GAME_MAZE/
+- **Setup:** `15x15` procedural braided maze, `3` Blue agents (coin collectors) vs `2` Red agents (chasers without coin vision), `2` respawning coins (`TTL = 30`).
+- **Runtime:** Client-side neural network inference via `onnxruntime-web` (WebAssembly) + HTML5 Canvas.
 
-## Installation
+## Run Locally
 
-Install PyTorch with CUDA support matching your driver (example for CUDA 13.2):
+No external Python packages required:
 ```bash
-pip install torch --index-url [https://download.pytorch.org/whl/cu132](https://download.pytorch.org/whl/cu132)
-pip install -r requirements.txt
+python main.py
